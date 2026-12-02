@@ -18,7 +18,7 @@
 html,body{margin:0}
 body{background:#fff;color:var(--ink);font:15px/1.45 Montserrat,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
 h1,h2,h3,.brand,.num{font-family:Unbounded,Montserrat,sans-serif;font-weight:700;letter-spacing:-.01em}
-h1{font-size:clamp(26px,4.5vw,40px);margin:0 0 12px}
+h1{font-size:clamp(26px,4.5vw,40px);margin:0 0 28px}
 h2{font-size:18px;margin:0}
 h3{font-size:16px;margin:0}
 button{font:inherit;color:inherit;cursor:pointer}
@@ -36,14 +36,10 @@ header .wrap{display:flex;align-items:center;justify-content:space-between;gap:1
 header a{color:var(--ink);text-decoration:none;font-weight:600;font-size:14px}
 
 main{padding:28px 0 60px}
-.pills{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:28px}
-.pill{background:var(--soft);border-radius:999px;padding:6px 12px;font-size:13px;font-weight:600}
-.pill i{font-style:normal;color:var(--ok);margin-right:4px}
 
 .layout{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:32px;align-items:start}
 .layout>*{min-width:0}
 @media (max-width:900px){ .layout{grid-template-columns:minmax(0,1fr)} }
-@media (max-width:560px){ .pills{gap:6px} .pill{font-size:12px;padding:5px 10px} }
 
 /* шаги */
 .step{margin-bottom:30px}
@@ -140,12 +136,6 @@ footer{border-top:1px solid var(--line);padding:22px 0 30px;font-size:13px;color
 
 <main><div class="wrap">
   <h1>Забронировать репетицию</h1>
-  <div class="pills">
-    <span class="pill"><i>✓</i>Оплата за каждый час</span>
-    <span class="pill"><i>✓</i>Цена не зависит от числа людей</span>
-    <span class="pill"><i>✓</i>Без регистрации и ВК</span>
-    <span class="pill"><i>✓</i>Оплата на месте</span>
-  </div>
 
   <div class="layout">
     <div>
