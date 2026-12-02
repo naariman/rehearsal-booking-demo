@@ -231,6 +231,7 @@ function openForm(r,k,h){
   };
 }
 
+for (let i = 0; i < DAYS && !freeCount(current); i++) current = addDays(today, i + 1);
 render();
 </script>
 </body>
