@@ -10,99 +10,187 @@
 <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&family=Unbounded:wght@600;700&display=swap" rel="stylesheet">
 <style>
 :root{
-  --ink:#17171f; --muted:#6c6c7c; --line:#e6e6ee; --soft:#f3f3f7;
-  --accent:#5866ee; --accent-2:#8d98f6; --accent-soft:#eceefe;
-  --ok:#1d9a52; --ok-soft:#e5f6ec; --bad:#d23f3f; --r:12px;
+  --ink:#17171f; --muted:#6c6c7c; --line:#e4e4ee; --soft:#f4f4f8;
+  --accent:#5866ee; --accent-2:#8d98f6; --accent-soft:#eceefe; --accent-line:#c9cefb;
+  --ok:#1d9a52; --ok-soft:#e5f6ec; --bad:#d23f3f; --r:14px;
 }
 *{box-sizing:border-box}
 html,body{margin:0}
 body{background:#fff;color:var(--ink);font:15px/1.45 Montserrat,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
-h1,h2,h3,.brand{font-family:Unbounded,Montserrat,sans-serif;font-weight:700;letter-spacing:-.01em}
-h1{font-size:clamp(26px,4vw,40px);margin:0 0 6px}
-h2{font-size:20px;margin:0}
+h1,h2,h3,.brand,.num{font-family:Unbounded,Montserrat,sans-serif;font-weight:700;letter-spacing:-.01em}
+h1{font-size:clamp(26px,4.5vw,40px);margin:0 0 12px}
+h2{font-size:18px;margin:0}
 h3{font-size:16px;margin:0}
 button{font:inherit;color:inherit;cursor:pointer}
+button:disabled{cursor:not-allowed}
 input{font:inherit;color:inherit}
-.wrap{max-width:1200px;margin:0 auto;padding:0 16px}
+.wrap{max-width:1120px;margin:0 auto;padding:0 16px}
 .muted{color:var(--muted)}
 .cap::first-letter{text-transform:uppercase}
 
 .ribbon{background:var(--ink);color:#fff;font-size:12.5px;text-align:center;padding:6px 16px}
 .ribbon b{color:#c9cffd}
 header{border-bottom:1px solid var(--line)}
-header .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;height:64px}
-.brand{font-size:19px}
+header .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;height:60px}
+.brand{font-size:18px}
 header a{color:var(--ink);text-decoration:none;font-weight:600;font-size:14px}
-main{padding:28px 0 56px}
-.lead{margin:0 0 22px;color:var(--muted);max-width:620px}
 
-.dates{display:flex;gap:8px;overflow-x:auto;padding:4px 2px 12px;margin:0 -2px 14px}
-.date{flex:0 0 auto;width:70px;border:1px solid var(--line);background:#fff;border-radius:var(--r);padding:8px 4px;text-align:center}
-.date .wd{font-size:12px;color:var(--muted);text-transform:uppercase;font-weight:600}
+main{padding:28px 0 60px}
+.pills{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:28px}
+.pill{background:var(--soft);border-radius:999px;padding:6px 12px;font-size:13px;font-weight:600}
+.pill i{font-style:normal;color:var(--ok);margin-right:4px}
+
+.layout{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:32px;align-items:start}
+.layout>*{min-width:0}
+@media (max-width:900px){ .layout{grid-template-columns:minmax(0,1fr)} }
+@media (max-width:560px){ .pills{gap:6px} .pill{font-size:12px;padding:5px 10px} }
+
+/* шаги */
+.step{margin-bottom:30px}
+.step-h{display:flex;align-items:center;gap:12px;margin-bottom:6px}
+.num{width:30px;height:30px;border-radius:50%;background:var(--ink);color:#fff;display:flex;align-items:center;justify-content:center;font-size:13px;flex:0 0 auto}
+.step.wait .num{background:var(--line);color:var(--muted)}
+.step.wait .step-body{opacity:.45;pointer-events:none}
+.step-hint{margin:0 0 14px 42px;font-size:13.5px;color:var(--muted)}
+@media (max-width:560px){ .step-hint{margin-left:0} }
+
+/* даты */
+.dates{display:flex;gap:8px;overflow-x:auto;padding:2px 2px 8px;margin:0 -2px}
+.date{flex:0 0 auto;width:70px;border:1.5px solid var(--line);background:#fff;border-radius:var(--r);padding:9px 4px;text-align:center}
+.date .wd{font-size:12px;color:var(--muted);font-weight:600;text-transform:uppercase}
 .date .dn{font:700 20px Unbounded,sans-serif;margin:2px 0}
 .date .fr{font-size:11px;color:var(--ok);font-weight:600}
 .date .fr.none{color:var(--muted)}
 .date.we .wd{color:var(--accent)}
-.date.on{border-color:var(--accent);background:var(--accent-soft);box-shadow:inset 0 0 0 1px var(--accent)}
-.day-title{margin-bottom:14px}
+.date.on{border-color:var(--accent);background:var(--accent-soft)}
+.date:disabled{opacity:.5}
 
-.grid{display:grid;gap:10px;grid-template-columns:64px repeat(8,minmax(0,1fr))}
-.rh b{display:block}
-.rh span{font-size:12px;color:var(--muted)}
-.tl{font-weight:600;font-size:14px;line-height:1.25;padding-top:12px}
-.cell,.slot{border:0;border-radius:var(--r);text-align:left;font-size:14px}
-.cell{min-height:64px;padding:10px 12px;display:flex;flex-direction:column;justify-content:center}
-.free{background:var(--accent-soft);color:var(--accent);box-shadow:inset 0 0 0 1.5px #c9cefb}
-.free:hover{background:var(--accent);color:#fff}
-.free b{font-weight:700}
-.free span{font-size:12.5px;opacity:.85}
-.busy{background:var(--soft);color:#9a9aab}
-.past{background:#f7f7fa;color:#b6b6c4}
-.mine{background:var(--ok-soft);color:var(--ok);font-weight:600}
-.grid-view{display:block}.cards-view{display:none}
-@media (max-width:960px){ .grid-view{display:none} .cards-view{display:grid;gap:12px} }
-.rcard{border:1px solid var(--line);border-radius:16px;padding:14px}
-.rcard .hd{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:10px}
-.rcard .hd span{font-size:12px;color:var(--muted)}
-.slots{display:grid;grid-template-columns:1fr 1fr;gap:8px}
-.slot{padding:10px;font-size:13.5px}
-.slot b{display:block;font-size:14px}
+/* залы */
+.rooms{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
+.room{border:1.5px solid var(--line);background:#fff;border-radius:var(--r);padding:12px;text-align:left;display:flex;flex-direction:column;gap:2px;min-height:96px}
+.room b{font-size:15px}
+.room .meta{font-size:12.5px;color:var(--muted)}
+.room .pr{margin-top:auto;font-weight:700;color:var(--accent)}
+.room .left{font-size:12px;font-weight:600;color:var(--ok)}
+.room.on{border-color:var(--accent);background:var(--accent-soft);box-shadow:0 0 0 1px var(--accent)}
+.room:disabled{background:var(--soft);color:#a1a1b0}
+.room:disabled .pr,.room:disabled .left{color:#a1a1b0}
 
+/* часы */
+.hours{display:grid;grid-template-columns:repeat(auto-fill,minmax(92px,1fr));gap:8px}
+.hour{border:1.5px solid var(--accent-line);background:#fff;border-radius:12px;padding:10px 8px;text-align:center;font-weight:700;font-size:15px}
+.hour small{display:block;font-weight:500;font-size:11.5px;color:var(--muted)}
+.hour:hover:not(:disabled){border-color:var(--accent)}
+.hour.sel{background:var(--accent);border-color:var(--accent);color:#fff}
+.hour.sel small{color:#e4e7ff}
+.hour.busy{background:var(--soft);border-color:var(--soft);color:#a8a8b6;text-decoration:line-through}
+.hour.past{background:#fafafc;border-color:#f0f0f4;color:#c3c3cf}
+.hour.mine{background:var(--ok-soft);border-color:var(--ok-soft);color:var(--ok)}
+.legend{display:flex;gap:14px;flex-wrap:wrap;font-size:12.5px;color:var(--muted);margin-top:12px}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:4px;vertical-align:-1px;margin-right:5px}
+.pick-hint{font-weight:600;font-size:13.5px;color:var(--accent);margin:0 0 10px}
+
+/* контакты */
+.fields{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media (max-width:560px){ .fields{grid-template-columns:1fr} }
+.field span{display:block;font-size:13px;font-weight:600;margin-bottom:5px}
+.field input{width:100%;border:1.5px solid var(--line);border-radius:12px;padding:12px;outline:none;background:#fff}
+.field input:focus{border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-soft)}
+
+/* итог */
+.summary{position:sticky;top:16px;border:1.5px solid var(--line);border-radius:18px;padding:18px}
+.summary h3{margin-bottom:12px}
+.row{display:flex;justify-content:space-between;gap:12px;padding:7px 0;border-bottom:1px dashed var(--line);font-size:14px}
+.row span{color:var(--muted)}
+.row b{text-align:right}
+.total{display:flex;justify-content:space-between;align-items:baseline;margin:14px 0}
+.total .sum{font:700 26px Unbounded,sans-serif;color:var(--accent)}
+.btn{display:block;width:100%;border:0;border-radius:var(--r);padding:14px 16px;font-weight:700;font-size:15px;color:#fff;background:linear-gradient(270deg,var(--accent),var(--accent-2));box-shadow:0 6px 18px rgba(88,102,238,.25)}
+.btn:disabled{background:#d7d8e3;box-shadow:none;color:#fff}
+.err{color:var(--bad);font-size:13.5px;margin:10px 0 0}
+.err:empty{display:none}
+.fine{font-size:12px;color:var(--muted);margin:10px 0 0}
+
+/* мобильная нижняя панель вместо карточки итога */
+.bar{display:none}
+@media (max-width:900px){
+  .summary{display:none}
+  .bar{display:flex;align-items:center;gap:12px;position:fixed;left:0;right:0;bottom:0;z-index:30;background:#fff;border-top:1px solid var(--line);padding:12px 16px calc(12px + env(safe-area-inset-bottom));box-shadow:0 -6px 20px rgba(30,30,70,.08)}
+  .bar .info{flex:1;min-width:0}
+  .bar .info b{display:block;font:700 18px Unbounded,sans-serif;color:var(--accent)}
+  .bar .info span{display:block;font-size:12.5px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .bar .btn{width:auto;flex:0 0 auto;padding:13px 18px}
+  body{padding-bottom:84px}
+}
+
+/* успех */
 .overlay{position:fixed;inset:0;background:rgba(20,20,35,.4);z-index:50;display:none;align-items:center;justify-content:center;padding:16px}
 .overlay.on{display:flex}
-.modal{background:#fff;border-radius:20px;width:min(420px,100%);max-height:calc(100vh - 32px);overflow-y:auto;padding:20px;box-shadow:0 20px 50px rgba(30,30,70,.25)}
-@media (max-width:640px){ .overlay{align-items:flex-end;padding:0} .modal{border-radius:20px 20px 0 0;width:100%} }
-.mhead{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px}
-.x{width:36px;height:36px;border-radius:50%;border:1px solid var(--line);background:#fff;font-size:16px}
-.summary{background:var(--soft);border-radius:var(--r);padding:14px;margin-bottom:16px}
-.summary .room{font:700 18px Unbounded,sans-serif}
-.summary .price{font:700 22px Unbounded,sans-serif;color:var(--accent);margin-top:6px}
-.field{display:block;margin-bottom:12px}
-.field span{display:block;font-size:13px;font-weight:600;margin-bottom:5px}
-.field input{width:100%;border:1px solid var(--line);border-radius:10px;padding:11px 12px;outline:none}
-.field input:focus{border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-soft)}
-.err{color:var(--bad);font-size:13.5px;margin:0 0 12px}
-.err:empty{display:none}
-.btn{display:block;width:100%;border:0;border-radius:var(--r);padding:13px 16px;font-weight:700;color:#fff;background:linear-gradient(270deg,var(--accent),var(--accent-2))}
-.btn.ghost{background:#fff;color:var(--ink);border:1px solid var(--line);margin-top:8px}
-.note{font-size:12.5px;color:var(--muted);margin:10px 0 0;text-align:center}
-.done{text-align:center}
-.done .ok{width:60px;height:60px;border-radius:50%;background:var(--ok-soft);color:var(--ok);display:flex;align-items:center;justify-content:center;font-size:30px;margin:4px auto 12px}
+.modal{background:#fff;border-radius:22px;width:min(400px,100%);padding:24px;text-align:center;box-shadow:0 20px 50px rgba(30,30,70,.25)}
+.modal .ok{width:60px;height:60px;border-radius:50%;background:var(--ok-soft);color:var(--ok);display:flex;align-items:center;justify-content:center;font-size:30px;margin:0 auto 12px}
+.modal .box{background:var(--soft);border-radius:var(--r);padding:14px;margin:14px 0 16px;text-align:left}
+.modal .box b{font:700 17px Unbounded,sans-serif;display:block;margin-bottom:4px}
+
 footer{border-top:1px solid var(--line);padding:22px 0 30px;font-size:13px;color:var(--muted)}
 </style>
 </head>
 <body>
-<div class="ribbon"><b>Демо-концепт</b> онлайн-записи без ВК · расписание вымышленное, брони никуда не отправляются</div>
+<div class="ribbon"><b>Демо-концепт</b> онлайн-записи без ВК · расписание и цены вымышленные, брони никуда не отправляются</div>
 <header><div class="wrap"><div class="brand">ДВЕ БОЧКИ</div><a href="tel:+79955902637">+7 (995) 590-26-37</a></div></header>
 
 <main><div class="wrap">
-  <h1>Запись на репетицию</h1>
-  <p class="lead">Выберите день, зал и время, оставьте имя и телефон — и всё. Без ВКонтакте и регистрации. Оплата на месте перед началом.</p>
-  <div class="dates" id="dates"></div>
-  <div class="day-title"><h2 class="cap" id="dayTitle"></h2></div>
-  <div class="grid-view" id="grid"></div>
-  <div class="cards-view" id="cards"></div>
+  <h1>Забронировать репетицию</h1>
+  <div class="pills">
+    <span class="pill"><i>✓</i>Оплата за каждый час</span>
+    <span class="pill"><i>✓</i>Цена не зависит от числа людей</span>
+    <span class="pill"><i>✓</i>Без регистрации и ВК</span>
+    <span class="pill"><i>✓</i>Оплата на месте</span>
+  </div>
+
+  <div class="layout">
+    <div>
+      <section class="step" id="s1">
+        <div class="step-h"><div class="num">1</div><h2>Выберите день</h2></div>
+        <p class="step-hint">Запись открыта на 2 недели вперёд</p>
+        <div class="step-body"><div class="dates" id="dates"></div></div>
+      </section>
+
+      <section class="step" id="s2">
+        <div class="step-h"><div class="num">2</div><h2>Выберите зал</h2></div>
+        <p class="step-hint" id="roomsHint"></p>
+        <div class="step-body"><div class="rooms" id="rooms"></div></div>
+      </section>
+
+      <section class="step" id="s3">
+        <div class="step-h"><div class="num">3</div><h2>Выберите время</h2></div>
+        <p class="step-hint">Каждая кнопка — один час. Можно взять сколько угодно часов подряд.</p>
+        <div class="step-body">
+          <p class="pick-hint" id="pickHint"></p>
+          <div class="hours" id="hours"></div>
+          <div class="legend">
+            <span><i style="border:1.5px solid var(--accent-line)"></i>свободно</span>
+            <span><i style="background:var(--accent)"></i>выбрано</span>
+            <span><i style="background:var(--soft)"></i>занято</span>
+            <span><i style="background:var(--ok-soft)"></i>ваша бронь</span>
+          </div>
+        </div>
+      </section>
+
+      <section class="step" id="s4">
+        <div class="step-h"><div class="num">4</div><h2>Ваши контакты</h2></div>
+        <p class="step-hint">Чтобы администратор мог связаться при необходимости</p>
+        <div class="step-body"><div class="fields">
+          <label class="field"><span>Имя или название группы</span><input id="name" autocomplete="name" placeholder="Например, «Северный Шум»"></label>
+          <label class="field"><span>Телефон</span><input id="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="+7 (___) ___-__-__"></label>
+        </div></div>
+      </section>
+    </div>
+
+    <aside class="summary" id="summary"></aside>
+  </div>
 </div></main>
+
+<div class="bar" id="bar"></div>
 
 <footer><div class="wrap">Реп. точка «Две Бочки» · СПб, ул. Боровая д.51А · будни 17–23, выходные 11–23</div></footer>
 
@@ -110,129 +198,204 @@ footer{border-top:1px solid var(--line);padding:22px 0 30px;font-size:13px;color
 
 <script>
 const DAYS = 14;
-const STORE_KEY = 'rehearsal-demo-bookings';
+const MIN_HOURS = 1;
+const STORE_KEY = 'rehearsal-demo-hourly';
 
-// Залы и цены как на сайте студии. У Малого и ReDrum цена указана «от» (за одного).
+// Цена за час, одна для любого числа людей (демо-значения)
 const ROOMS = [
-  {id:1, name:'ReDrum',     m:12, wd17:500,  wd20:500,  we:500,  from:true},
-  {id:2, name:'2007',       m:20, wd17:1300, wd20:1500, we:1500},
-  {id:6, name:'Малый',      m:9,  wd17:500,  wd20:500,  we:500,  from:true},
-  {id:7, name:'Средний',    m:27, wd17:1500, wd20:1700, we:1700},
-  {id:8, name:'Peavey',     m:23, wd17:1400, wd20:1600, we:1600},
-  {id:4, name:'Английский', m:23, wd17:1400, wd20:1600, we:1600},
-  {id:3, name:'Тлен',       m:17, wd17:1300, wd20:1500, we:1500},
-  {id:5, name:'Большой',    m:32, wd17:1600, wd20:1900, we:1800},
+  {id:1, name:'ReDrum',     m:12, price:250},
+  {id:6, name:'Малый',      m:9,  price:250},
+  {id:2, name:'2007',       m:20, price:500},
+  {id:3, name:'Тлен',       m:17, price:500},
+  {id:8, name:'Peavey',     m:23, price:550},
+  {id:4, name:'Английский', m:23, price:550},
+  {id:7, name:'Средний',    m:27, price:600},
+  {id:5, name:'Большой',    m:32, price:650},
 ];
+const roomById = id => ROOMS.find(r => r.id === id);
 
-/* ---------- даты ---------- */
+/* ---------- даты и часы ---------- */
 const pad = n => String(n).padStart(2,'0');
 const keyOf = d => `${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`;
 const parseKey = k => { const [y,m,d] = k.split('-').map(Number); return new Date(y,m-1,d); };
 const addDays = (k,n) => { const d = parseKey(k); d.setDate(d.getDate()+n); return keyOf(d); };
 const today = keyOf(new Date());
 const isWeekend = k => [0,6].includes(parseKey(k).getDay());
-const slotsFor = k => isWeekend(k) ? [11,14,17,20] : [17,20];
+const hoursFor = k => { const from = isWeekend(k) ? 11 : 17; return Array.from({length:23-from}, (_,i) => from+i); };
 const isPast = (k,h) => { const d = parseKey(k); d.setHours(h,0,0,0); return d <= new Date(); };
-const timeLabel = h => `${pad(h)}:00–${pad(h+3)}:00`;
 const dayLong = k => parseKey(k).toLocaleDateString('ru-RU',{weekday:'long',day:'numeric',month:'long'});
+const dayShort = k => parseKey(k).toLocaleDateString('ru-RU',{weekday:'short',day:'numeric',month:'short'});
 const money = n => n.toLocaleString('ru-RU') + ' ₽';
-const price = (room,k,h) => isWeekend(k) ? room.we : (h===17 ? room.wd17 : room.wd20);
+const hoursWord = n => n%10===1&&n%100!==11 ? 'час' : [2,3,4].includes(n%10)&&![12,13,14].includes(n%100) ? 'часа' : 'часов';
+const range = (a,b) => `${pad(a)}:00–${pad(b)}:00`;
 
-/* ---------- мок-занятость: детерминированно от даты, зала и часа ---------- */
+/* ---------- вымышленная занятость: блоки по 2–3 часа, одинаковые при каждом открытии ---------- */
 function hash(s){ let h = 2166136261; for (const c of s) h = Math.imul(h ^ c.charCodeAt(0), 16777619); return (h >>> 0) / 4294967296; }
-function mockBusy(roomId,k,h){
-  let p = isWeekend(k) ? ({11:.35,14:.5,17:.7,20:.75})[h] : ({17:.55,20:.7})[h];
-  const dist = (parseKey(k) - parseKey(today)) / 864e5;
-  p *= Math.max(.35, 1 - dist/20);
-  return hash(`${k}|${roomId}|${h}`) < p;
+const busyCache = {};
+function busyHours(roomId,k){
+  const key = roomId+'|'+k; if (busyCache[key]) return busyCache[key];
+  const set = new Set(), hrs = hoursFor(k), end = hrs[hrs.length-1]+1;
+  const dist = (parseKey(k) - parseKey(today)) / 864e5, load = Math.max(.3, 1 - dist/18);
+  for (let h = hrs[0]; h < end; ){
+    const p = (h >= 19 ? .5 : .3) * load;
+    if (hash(`${k}|${roomId}|${h}`) < p){
+      const len = hash(`${k}|${roomId}|${h}|len`) < .5 ? 2 : 3;
+      for (let i = 0; i < len && h+i < end; i++) set.add(h+i);
+      h += len;
+    } else h++;
+  }
+  return busyCache[key] = set;
 }
 
 /* ---------- брони посетителя (только в этом браузере) ---------- */
 let mine = [];
 try { mine = JSON.parse(localStorage.getItem(STORE_KEY)) || []; } catch(e){}
 const saveMine = () => { try { localStorage.setItem(STORE_KEY, JSON.stringify(mine)); } catch(e){} };
-const isMine = (id,k,h) => mine.some(b => b.roomId===id && b.date===k && b.slot===h);
+const isMine = (id,k,h) => mine.some(b => b.roomId===id && b.date===k && h>=b.start && h<b.end);
 
-function state(room,k,h){
-  if (isMine(room.id,k,h)) return 'mine';
+function hourState(roomId,k,h){
+  if (isMine(roomId,k,h)) return 'mine';
   if (isPast(k,h)) return 'past';
-  return mockBusy(room.id,k,h) ? 'busy' : 'free';
+  return busyHours(roomId,k).has(h) ? 'busy' : 'free';
 }
-const freeCount = k => ROOMS.reduce((n,r) => n + slotsFor(k).filter(h => state(r,k,h)==='free').length, 0);
+const freeHours = (roomId,k) => hoursFor(k).filter(h => hourState(roomId,k,h)==='free').length;
+const freeInDay = k => ROOMS.reduce((n,r) => n + freeHours(r.id,k), 0);
+const rangeFree = (roomId,k,a,b) => { for (let h=a; h<b; h++) if (hourState(roomId,k,h)!=='free') return false; return true; };
+
+/* ---------- состояние выбора ---------- */
+const sel = { date:null, roomId:null, start:null, end:null, picking:false };
+sel.date = Array.from({length:DAYS}, (_,i) => addDays(today,i)).find(d => freeInDay(d) > 0) || today;
+const $ = id => document.getElementById(id);
+const hours = () => sel.start==null ? 0 : sel.end - sel.start;
+const total = () => sel.roomId ? hours() * roomById(sel.roomId).price : 0;
 
 /* ---------- отрисовка ---------- */
-let current = today;
-const $ = id => document.getElementById(id);
-
 function render(){
-  const dates = Array.from({length:DAYS}, (_,i) => addDays(today,i));
-  $('dates').innerHTML = dates.map(d => {
-    const f = freeCount(d), dt = parseKey(d);
-    return `<button class="date ${isWeekend(d)?'we':''} ${d===current?'on':''}" data-date="${d}">
+  // 1. даты
+  $('dates').innerHTML = Array.from({length:DAYS}, (_,i) => addDays(today,i)).map(d => {
+    const f = freeInDay(d), dt = parseKey(d);
+    return `<button class="date ${isWeekend(d)?'we':''} ${d===sel.date?'on':''}" data-date="${d}" ${f?'':'disabled'}>
       <div class="wd">${d===today ? 'сегодня' : dt.toLocaleDateString('ru-RU',{weekday:'short'})}</div>
       <div class="dn">${dt.getDate()}</div>
-      <div class="fr ${f?'':'none'}">${f ? f+' своб.' : 'нет мест'}</div></button>`;
+      <div class="fr ${f?'':'none'}">${f ? 'свободно' : 'нет мест'}</div></button>`;
   }).join('');
-  $('dayTitle').textContent = dayLong(current);
 
-  const k = current, slots = slotsFor(k);
-  const label = (r,h,st) => st==='free' ? `<b>Свободно</b><span>${r.from?'от ':''}${money(price(r,k,h))}</span>`
-                          : st==='mine' ? 'Ваша бронь' : st==='past' ? 'Прошло' : 'Занято';
-  const node = (r,h,cls,inner) => { const st = state(r,k,h);
-    return st==='free' ? `<button class="${cls} free" data-room="${r.id}" data-h="${h}">${inner(st)}</button>` : `<div class="${cls} ${st}">${inner(st)}</div>`; };
+  // 2. залы
+  $('roomsHint').innerHTML = `<span class="cap" style="display:inline-block">${dayLong(sel.date)}</span> · ${isWeekend(sel.date) ? 'с 11:00 до 23:00' : 'с 17:00 до 23:00'}`;
+  $('rooms').innerHTML = ROOMS.map(r => {
+    const f = freeHours(r.id, sel.date);
+    return `<button class="room ${r.id===sel.roomId?'on':''}" data-room="${r.id}" ${f?'':'disabled'}>
+      <b>${r.name}</b><span class="meta">${r.m} м²</span>
+      <span class="pr">${money(r.price)} / час</span>
+      <span class="left">${f ? `свободно ${f} ${hoursWord(f)}` : 'всё занято'}</span></button>`;
+  }).join('');
 
-  let g = `<div class="grid"><div></div>` + ROOMS.map(r => `<div class="rh"><b>${r.name}</b><span>${r.m} м²</span></div>`).join('');
-  for (const h of slots) g += `<div class="tl">${pad(h)}:00<br><span class="muted">${pad(h+3)}:00</span></div>` + ROOMS.map(r => node(r,h,'cell',st => label(r,h,st))).join('');
-  $('grid').innerHTML = g + `</div>`;
+  // 3. часы
+  const s3 = $('s3');
+  s3.classList.toggle('wait', !sel.roomId);
+  if (sel.roomId){
+    $('hours').innerHTML = hoursFor(sel.date).map(h => {
+      const st = hourState(sel.roomId, sel.date, h);
+      const on = sel.start!=null && h>=sel.start && h<sel.end;
+      return `<button class="hour ${on?'sel':st}" data-h="${h}" ${st==='free'?'':'disabled'} aria-pressed="${on}">${pad(h)}:00<small>до ${pad(h+1)}:00</small></button>`;
+    }).join('');
+    $('pickHint').textContent = sel.start==null ? 'Нажмите на первый час репетиции'
+      : sel.picking ? 'Теперь нажмите на последний час — или оставьте один час'
+      : `Выбрано ${range(sel.start,sel.end)} · ${hours()} ${hoursWord(hours())}. Нажмите на любой час, чтобы выбрать заново`;
+  } else {
+    $('hours').innerHTML = ''; $('pickHint').textContent = 'Сначала выберите зал';
+  }
 
-  $('cards').innerHTML = ROOMS.map(r => `<div class="rcard"><div class="hd"><h3>${r.name}</h3><span>${r.m} м²</span></div><div class="slots">${
-    slots.map(h => node(r,h,'slot',st => `<b>${timeLabel(h)}</b>${st==='free' ? (r.from?'от ':'')+money(price(r,k,h)) : label(r,h,st)}`)).join('')
-  }</div></div>`).join('');
-
-  document.querySelectorAll('[data-date]').forEach(b => b.onclick = () => { current = b.dataset.date; render(); });
-  document.querySelectorAll('[data-room]').forEach(b => b.onclick = () => openForm(ROOMS.find(r => r.id===+b.dataset.room), k, +b.dataset.h));
-  const strip = $('dates'), on = strip.querySelector('.on');
-  if (on) strip.scrollLeft = on.offsetLeft - strip.offsetLeft - strip.clientWidth/2 + on.offsetWidth/2;
+  // 4. контакты
+  $('s4').classList.toggle('wait', sel.start==null);
+  renderSummary();
+  bind();
 }
 
-/* ---------- форма ---------- */
+function nextAction(){
+  if (!sel.roomId) return 'Выберите зал';
+  if (sel.start==null) return 'Выберите время';
+  if (hours() < MIN_HOURS) return `Минимум ${MIN_HOURS} ч`;
+  if ($('name').value.trim().length < 2) return 'Укажите имя';
+  if (phoneDigits($('phone').value).length !== 10) return 'Укажите телефон';
+  return null;
+}
+
+function renderSummary(){
+  const r = sel.roomId && roomById(sel.roomId), need = nextAction();
+  const btn = need ? need : `Забронировать за ${money(total())}`;
+  $('summary').innerHTML = `<h3>Ваша бронь</h3>
+    <div class="row"><span>День</span><b class="cap">${dayShort(sel.date)}</b></div>
+    <div class="row"><span>Зал</span><b>${r ? r.name : '—'}</b></div>
+    <div class="row"><span>Время</span><b>${sel.start!=null ? range(sel.start,sel.end) : '—'}</b></div>
+    <div class="row"><span>Цена за час</span><b>${r ? money(r.price) : '—'}</b></div>
+    <div class="total"><span>${hours() ? `${hours()} ${hoursWord(hours())}` : 'Итого'}</span><span class="sum">${money(total())}</span></div>
+    <button class="btn" data-book ${need?'disabled':''}>${btn}</button>
+    <p class="err" data-err></p>
+    <p class="fine">Оплата на месте наличными или переводом. Бесплатная отмена — не позже чем за сутки.</p>`;
+  $('bar').innerHTML = `<div class="info"><b>${money(total())}</b><span>${r ? `${r.name}${sel.start!=null ? ' · ' + range(sel.start,sel.end) : ''}` : dayShort(sel.date)}</span></div>
+    <button class="btn" data-book ${need?'disabled':''}>${need || 'Забронировать'}</button>`;
+  document.querySelectorAll('[data-book]').forEach(b => b.onclick = book);
+}
+
+function bind(){
+  document.querySelectorAll('[data-date]').forEach(b => b.onclick = () => {
+    sel.date = b.dataset.date; sel.roomId = null; sel.start = sel.end = null; sel.picking = false; render();
+  });
+  document.querySelectorAll('[data-room]').forEach(b => b.onclick = () => {
+    sel.roomId = +b.dataset.room; sel.start = sel.end = null; sel.picking = false; render();
+    if (matchMedia('(max-width:900px)').matches) $('s3').scrollIntoView({behavior:'smooth', block:'start'});
+  });
+  document.querySelectorAll('[data-h]').forEach(b => b.onclick = () => pickHour(+b.dataset.h));
+}
+
+function pickHour(h){
+  const {roomId, date} = sel;
+  if (!sel.picking || sel.start==null){ sel.start = h; sel.end = h+1; sel.picking = true; }
+  else if (h >= sel.start && rangeFree(roomId,date,sel.start,h+1)){ sel.end = h+1; sel.picking = false; }
+  else if (h < sel.start && rangeFree(roomId,date,h,sel.end)){ sel.start = h; sel.picking = false; }
+  else { sel.start = h; sel.end = h+1; sel.picking = true; }
+  render();
+}
+
+/* ---------- телефон ---------- */
 const phoneDigits = s => { let d = String(s).replace(/\D/g,''); if (d.length===11 && /[78]/.test(d[0])) d = d.slice(1); return d.slice(0,10); };
 const phoneFmt = d => { let s = '+7 (' + d.slice(0,3); if (d.length>=3) s += ')'; if (d.length>3) s += ' ' + d.slice(3,6); if (d.length>6) s += '-' + d.slice(6,8); if (d.length>8) s += '-' + d.slice(8,10); return d ? s : ''; };
+$('phone').addEventListener('input', () => {
+  const v = $('phone').value; let raw = v.replace(/\D/g,'');
+  if (raw.length>10 && /[78]/.test(raw[0])) raw = raw.slice(1);
+  else if (raw.length===1 && /[78]/.test(raw) && !v.includes('(')) raw = '';
+  $('phone').value = phoneFmt(raw.slice(0,10)); renderSummary();
+});
+$('name').addEventListener('input', renderSummary);
 
-function openModal(html){ $('modal').innerHTML = html; $('overlay').classList.add('on'); $('modal').querySelectorAll('[data-close]').forEach(b => b.onclick = closeModal); }
+/* ---------- бронирование ---------- */
+function book(){
+  if (nextAction()) return;
+  const r = roomById(sel.roomId);
+  if (!rangeFree(r.id, sel.date, sel.start, sel.end)){
+    document.querySelectorAll('[data-err]').forEach(e => e.textContent = 'Это время только что заняли — выберите другое.');
+    sel.start = sel.end = null; return render();
+  }
+  const name = $('name').value.trim();
+  const b = {roomId:r.id, date:sel.date, start:sel.start, end:sel.end, name, phone:phoneDigits($('phone').value)};
+  mine.push(b); saveMine();
+  $('modal').innerHTML = `<div class="ok">✓</div><h2>Вы записаны!</h2>
+    <div class="box"><b>Зал ${r.name}</b><div class="cap">${dayLong(b.date)}</div><div>${range(b.start,b.end)} · ${b.end-b.start} ${hoursWord(b.end-b.start)}</div>
+      <div style="margin-top:8px;font-weight:700;color:var(--accent)">${money((b.end-b.start)*r.price)} — оплата на месте</div></div>
+    <p class="muted" style="font-size:13px;margin:0 0 16px">Ждём вас! Если планы изменятся, отменить бронь можно не позже чем за сутки по телефону +7 (995) 590-26-37.</p>
+    <button class="btn" id="doneBtn">Готово</button>`;
+  $('overlay').classList.add('on');
+  $('doneBtn').onclick = closeModal;
+  sel.start = sel.end = null; sel.picking = false; render();
+}
 function closeModal(){ $('overlay').classList.remove('on'); }
 $('overlay').onclick = e => { if (e.target.id==='overlay') closeModal(); };
 document.addEventListener('keydown', e => { if (e.key==='Escape') closeModal(); });
 
-function summary(r,k,h){ return `<div class="summary"><div class="room">Зал ${r.name}</div><div class="muted">${dayLong(k)}, ${timeLabel(h)}</div><div class="price">${r.from?'от ':''}${money(price(r,k,h))}</div></div>`; }
-
-function openForm(r,k,h){
-  openModal(`<div class="mhead"><h3>Бронирование</h3><button class="x" data-close aria-label="Закрыть">✕</button></div>
-    ${summary(r,k,h)}
-    <form id="f" novalidate>
-      <label class="field"><span>Имя или название группы</span><input name="name" autocomplete="name"></label>
-      <label class="field"><span>Телефон</span><input name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="+7 (___) ___-__-__"></label>
-      <p class="err" id="err"></p>
-      <button class="btn">Записаться</button>
-      <p class="note">Оплата на месте перед началом. Отмена — не позже чем за сутки.</p>
-    </form>`);
-  const f = $('f');
-  f.phone.oninput = () => { let raw = f.phone.value.replace(/\D/g,''); if (raw.length>10 && /[78]/.test(raw[0])) raw = raw.slice(1); else if (raw.length===1 && /[78]/.test(raw) && !f.phone.value.includes('(')) raw = ''; f.phone.value = phoneFmt(raw.slice(0,10)); };
-  setTimeout(() => f.name.focus(), 50);
-  f.onsubmit = e => {
-    e.preventDefault();
-    const name = f.name.value.trim(), phone = phoneDigits(f.phone.value);
-    if (name.length < 2) return $('err').textContent = 'Укажите имя или название группы.';
-    if (phone.length !== 10) return $('err').textContent = 'Введите телефон полностью.';
-    if (state(r,k,h) !== 'free') { closeModal(); render(); return; }
-    mine.push({roomId:r.id, date:k, slot:h, name, phone}); saveMine(); render();
-    openModal(`<div class="done"><div class="ok">✓</div><h2>Вы записаны!</h2><p class="muted">Ждём вас — ${name.replace(/[<>&]/g,'')}</p></div>
-      ${summary(r,k,h)}<button class="btn" data-close>Готово</button>`);
-  };
-}
-
-for (let i = 0; i < DAYS && !freeCount(current); i++) current = addDays(today, i + 1);
 render();
+const strip = $('dates'), on = strip.querySelector('.on');
+if (on) strip.scrollLeft = on.offsetLeft - strip.offsetLeft - 8;
 </script>
 </body>
 </html>
