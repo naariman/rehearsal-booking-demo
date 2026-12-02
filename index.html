@@ -1,0 +1,237 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Онлайн-запись на репетицию — демо</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&family=Unbounded:wght@600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#17171f; --muted:#6c6c7c; --line:#e6e6ee; --soft:#f3f3f7;
+  --accent:#5866ee; --accent-2:#8d98f6; --accent-soft:#eceefe;
+  --ok:#1d9a52; --ok-soft:#e5f6ec; --bad:#d23f3f; --r:12px;
+}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:#fff;color:var(--ink);font:15px/1.45 Montserrat,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+h1,h2,h3,.brand{font-family:Unbounded,Montserrat,sans-serif;font-weight:700;letter-spacing:-.01em}
+h1{font-size:clamp(26px,4vw,40px);margin:0 0 6px}
+h2{font-size:20px;margin:0}
+h3{font-size:16px;margin:0}
+button{font:inherit;color:inherit;cursor:pointer}
+input{font:inherit;color:inherit}
+.wrap{max-width:1200px;margin:0 auto;padding:0 16px}
+.muted{color:var(--muted)}
+.cap::first-letter{text-transform:uppercase}
+
+.ribbon{background:var(--ink);color:#fff;font-size:12.5px;text-align:center;padding:6px 16px}
+.ribbon b{color:#c9cffd}
+header{border-bottom:1px solid var(--line)}
+header .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;height:64px}
+.brand{font-size:19px}
+header a{color:var(--ink);text-decoration:none;font-weight:600;font-size:14px}
+main{padding:28px 0 56px}
+.lead{margin:0 0 22px;color:var(--muted);max-width:620px}
+
+.dates{display:flex;gap:8px;overflow-x:auto;padding:4px 2px 12px;margin:0 -2px 14px}
+.date{flex:0 0 auto;width:70px;border:1px solid var(--line);background:#fff;border-radius:var(--r);padding:8px 4px;text-align:center}
+.date .wd{font-size:12px;color:var(--muted);text-transform:uppercase;font-weight:600}
+.date .dn{font:700 20px Unbounded,sans-serif;margin:2px 0}
+.date .fr{font-size:11px;color:var(--ok);font-weight:600}
+.date .fr.none{color:var(--muted)}
+.date.we .wd{color:var(--accent)}
+.date.on{border-color:var(--accent);background:var(--accent-soft);box-shadow:inset 0 0 0 1px var(--accent)}
+.day-title{margin-bottom:14px}
+
+.grid{display:grid;gap:10px;grid-template-columns:64px repeat(8,minmax(0,1fr))}
+.rh b{display:block}
+.rh span{font-size:12px;color:var(--muted)}
+.tl{font-weight:600;font-size:14px;line-height:1.25;padding-top:12px}
+.cell,.slot{border:0;border-radius:var(--r);text-align:left;font-size:14px}
+.cell{min-height:64px;padding:10px 12px;display:flex;flex-direction:column;justify-content:center}
+.free{background:var(--accent-soft);color:var(--accent);box-shadow:inset 0 0 0 1.5px #c9cefb}
+.free:hover{background:var(--accent);color:#fff}
+.free b{font-weight:700}
+.free span{font-size:12.5px;opacity:.85}
+.busy{background:var(--soft);color:#9a9aab}
+.past{background:#f7f7fa;color:#b6b6c4}
+.mine{background:var(--ok-soft);color:var(--ok);font-weight:600}
+.grid-view{display:block}.cards-view{display:none}
+@media (max-width:960px){ .grid-view{display:none} .cards-view{display:grid;gap:12px} }
+.rcard{border:1px solid var(--line);border-radius:16px;padding:14px}
+.rcard .hd{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:10px}
+.rcard .hd span{font-size:12px;color:var(--muted)}
+.slots{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.slot{padding:10px;font-size:13.5px}
+.slot b{display:block;font-size:14px}
+
+.overlay{position:fixed;inset:0;background:rgba(20,20,35,.4);z-index:50;display:none;align-items:center;justify-content:center;padding:16px}
+.overlay.on{display:flex}
+.modal{background:#fff;border-radius:20px;width:min(420px,100%);max-height:calc(100vh - 32px);overflow-y:auto;padding:20px;box-shadow:0 20px 50px rgba(30,30,70,.25)}
+@media (max-width:640px){ .overlay{align-items:flex-end;padding:0} .modal{border-radius:20px 20px 0 0;width:100%} }
+.mhead{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px}
+.x{width:36px;height:36px;border-radius:50%;border:1px solid var(--line);background:#fff;font-size:16px}
+.summary{background:var(--soft);border-radius:var(--r);padding:14px;margin-bottom:16px}
+.summary .room{font:700 18px Unbounded,sans-serif}
+.summary .price{font:700 22px Unbounded,sans-serif;color:var(--accent);margin-top:6px}
+.field{display:block;margin-bottom:12px}
+.field span{display:block;font-size:13px;font-weight:600;margin-bottom:5px}
+.field input{width:100%;border:1px solid var(--line);border-radius:10px;padding:11px 12px;outline:none}
+.field input:focus{border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-soft)}
+.err{color:var(--bad);font-size:13.5px;margin:0 0 12px}
+.err:empty{display:none}
+.btn{display:block;width:100%;border:0;border-radius:var(--r);padding:13px 16px;font-weight:700;color:#fff;background:linear-gradient(270deg,var(--accent),var(--accent-2))}
+.btn.ghost{background:#fff;color:var(--ink);border:1px solid var(--line);margin-top:8px}
+.note{font-size:12.5px;color:var(--muted);margin:10px 0 0;text-align:center}
+.done{text-align:center}
+.done .ok{width:60px;height:60px;border-radius:50%;background:var(--ok-soft);color:var(--ok);display:flex;align-items:center;justify-content:center;font-size:30px;margin:4px auto 12px}
+footer{border-top:1px solid var(--line);padding:22px 0 30px;font-size:13px;color:var(--muted)}
+</style>
+</head>
+<body>
+<div class="ribbon"><b>Демо-концепт</b> онлайн-записи без ВК · расписание вымышленное, брони никуда не отправляются</div>
+<header><div class="wrap"><div class="brand">ДВЕ БОЧКИ</div><a href="tel:+79955902637">+7 (995) 590-26-37</a></div></header>
+
+<main><div class="wrap">
+  <h1>Запись на репетицию</h1>
+  <p class="lead">Выберите день, зал и время, оставьте имя и телефон — и всё. Без ВКонтакте и регистрации. Оплата на месте перед началом.</p>
+  <div class="dates" id="dates"></div>
+  <div class="day-title"><h2 class="cap" id="dayTitle"></h2></div>
+  <div class="grid-view" id="grid"></div>
+  <div class="cards-view" id="cards"></div>
+</div></main>
+
+<footer><div class="wrap">Реп. точка «Две Бочки» · СПб, ул. Боровая д.51А · будни 17–23, выходные 11–23</div></footer>
+
+<div class="overlay" id="overlay"><div class="modal" id="modal" role="dialog" aria-modal="true"></div></div>
+
+<script>
+const DAYS = 14;
+const STORE_KEY = 'rehearsal-demo-bookings';
+
+// Залы и цены как на сайте студии. У Малого и ReDrum цена указана «от» (за одного).
+const ROOMS = [
+  {id:1, name:'ReDrum',     m:12, wd17:500,  wd20:500,  we:500,  from:true},
+  {id:2, name:'2007',       m:20, wd17:1300, wd20:1500, we:1500},
+  {id:6, name:'Малый',      m:9,  wd17:500,  wd20:500,  we:500,  from:true},
+  {id:7, name:'Средний',    m:27, wd17:1500, wd20:1700, we:1700},
+  {id:8, name:'Peavey',     m:23, wd17:1400, wd20:1600, we:1600},
+  {id:4, name:'Английский', m:23, wd17:1400, wd20:1600, we:1600},
+  {id:3, name:'Тлен',       m:17, wd17:1300, wd20:1500, we:1500},
+  {id:5, name:'Большой',    m:32, wd17:1600, wd20:1900, we:1800},
+];
+
+/* ---------- даты ---------- */
+const pad = n => String(n).padStart(2,'0');
+const keyOf = d => `${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`;
+const parseKey = k => { const [y,m,d] = k.split('-').map(Number); return new Date(y,m-1,d); };
+const addDays = (k,n) => { const d = parseKey(k); d.setDate(d.getDate()+n); return keyOf(d); };
+const today = keyOf(new Date());
+const isWeekend = k => [0,6].includes(parseKey(k).getDay());
+const slotsFor = k => isWeekend(k) ? [11,14,17,20] : [17,20];
+const isPast = (k,h) => { const d = parseKey(k); d.setHours(h,0,0,0); return d <= new Date(); };
+const timeLabel = h => `${pad(h)}:00–${pad(h+3)}:00`;
+const dayLong = k => parseKey(k).toLocaleDateString('ru-RU',{weekday:'long',day:'numeric',month:'long'});
+const money = n => n.toLocaleString('ru-RU') + ' ₽';
+const price = (room,k,h) => isWeekend(k) ? room.we : (h===17 ? room.wd17 : room.wd20);
+
+/* ---------- мок-занятость: детерминированно от даты, зала и часа ---------- */
+function hash(s){ let h = 2166136261; for (const c of s) h = Math.imul(h ^ c.charCodeAt(0), 16777619); return (h >>> 0) / 4294967296; }
+function mockBusy(roomId,k,h){
+  let p = isWeekend(k) ? ({11:.35,14:.5,17:.7,20:.75})[h] : ({17:.55,20:.7})[h];
+  const dist = (parseKey(k) - parseKey(today)) / 864e5;
+  p *= Math.max(.35, 1 - dist/20);
+  return hash(`${k}|${roomId}|${h}`) < p;
+}
+
+/* ---------- брони посетителя (только в этом браузере) ---------- */
+let mine = [];
+try { mine = JSON.parse(localStorage.getItem(STORE_KEY)) || []; } catch(e){}
+const saveMine = () => { try { localStorage.setItem(STORE_KEY, JSON.stringify(mine)); } catch(e){} };
+const isMine = (id,k,h) => mine.some(b => b.roomId===id && b.date===k && b.slot===h);
+
+function state(room,k,h){
+  if (isMine(room.id,k,h)) return 'mine';
+  if (isPast(k,h)) return 'past';
+  return mockBusy(room.id,k,h) ? 'busy' : 'free';
+}
+const freeCount = k => ROOMS.reduce((n,r) => n + slotsFor(k).filter(h => state(r,k,h)==='free').length, 0);
+
+/* ---------- отрисовка ---------- */
+let current = today;
+const $ = id => document.getElementById(id);
+
+function render(){
+  const dates = Array.from({length:DAYS}, (_,i) => addDays(today,i));
+  $('dates').innerHTML = dates.map(d => {
+    const f = freeCount(d), dt = parseKey(d);
+    return `<button class="date ${isWeekend(d)?'we':''} ${d===current?'on':''}" data-date="${d}">
+      <div class="wd">${d===today ? 'сегодня' : dt.toLocaleDateString('ru-RU',{weekday:'short'})}</div>
+      <div class="dn">${dt.getDate()}</div>
+      <div class="fr ${f?'':'none'}">${f ? f+' своб.' : 'нет мест'}</div></button>`;
+  }).join('');
+  $('dayTitle').textContent = dayLong(current);
+
+  const k = current, slots = slotsFor(k);
+  const label = (r,h,st) => st==='free' ? `<b>Свободно</b><span>${r.from?'от ':''}${money(price(r,k,h))}</span>`
+                          : st==='mine' ? 'Ваша бронь' : st==='past' ? 'Прошло' : 'Занято';
+  const node = (r,h,cls,inner) => { const st = state(r,k,h);
+    return st==='free' ? `<button class="${cls} free" data-room="${r.id}" data-h="${h}">${inner(st)}</button>` : `<div class="${cls} ${st}">${inner(st)}</div>`; };
+
+  let g = `<div class="grid"><div></div>` + ROOMS.map(r => `<div class="rh"><b>${r.name}</b><span>${r.m} м²</span></div>`).join('');
+  for (const h of slots) g += `<div class="tl">${pad(h)}:00<br><span class="muted">${pad(h+3)}:00</span></div>` + ROOMS.map(r => node(r,h,'cell',st => label(r,h,st))).join('');
+  $('grid').innerHTML = g + `</div>`;
+
+  $('cards').innerHTML = ROOMS.map(r => `<div class="rcard"><div class="hd"><h3>${r.name}</h3><span>${r.m} м²</span></div><div class="slots">${
+    slots.map(h => node(r,h,'slot',st => `<b>${timeLabel(h)}</b>${st==='free' ? (r.from?'от ':'')+money(price(r,k,h)) : label(r,h,st)}`)).join('')
+  }</div></div>`).join('');
+
+  document.querySelectorAll('[data-date]').forEach(b => b.onclick = () => { current = b.dataset.date; render(); });
+  document.querySelectorAll('[data-room]').forEach(b => b.onclick = () => openForm(ROOMS.find(r => r.id===+b.dataset.room), k, +b.dataset.h));
+  const strip = $('dates'), on = strip.querySelector('.on');
+  if (on) strip.scrollLeft = on.offsetLeft - strip.offsetLeft - strip.clientWidth/2 + on.offsetWidth/2;
+}
+
+/* ---------- форма ---------- */
+const phoneDigits = s => { let d = String(s).replace(/\D/g,''); if (d.length===11 && /[78]/.test(d[0])) d = d.slice(1); return d.slice(0,10); };
+const phoneFmt = d => { let s = '+7 (' + d.slice(0,3); if (d.length>=3) s += ')'; if (d.length>3) s += ' ' + d.slice(3,6); if (d.length>6) s += '-' + d.slice(6,8); if (d.length>8) s += '-' + d.slice(8,10); return d ? s : ''; };
+
+function openModal(html){ $('modal').innerHTML = html; $('overlay').classList.add('on'); $('modal').querySelectorAll('[data-close]').forEach(b => b.onclick = closeModal); }
+function closeModal(){ $('overlay').classList.remove('on'); }
+$('overlay').onclick = e => { if (e.target.id==='overlay') closeModal(); };
+document.addEventListener('keydown', e => { if (e.key==='Escape') closeModal(); });
+
+function summary(r,k,h){ return `<div class="summary"><div class="room">Зал ${r.name}</div><div class="muted">${dayLong(k)}, ${timeLabel(h)}</div><div class="price">${r.from?'от ':''}${money(price(r,k,h))}</div></div>`; }
+
+function openForm(r,k,h){
+  openModal(`<div class="mhead"><h3>Бронирование</h3><button class="x" data-close aria-label="Закрыть">✕</button></div>
+    ${summary(r,k,h)}
+    <form id="f" novalidate>
+      <label class="field"><span>Имя или название группы</span><input name="name" autocomplete="name"></label>
+      <label class="field"><span>Телефон</span><input name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="+7 (___) ___-__-__"></label>
+      <p class="err" id="err"></p>
+      <button class="btn">Записаться</button>
+      <p class="note">Оплата на месте перед началом. Отмена — не позже чем за сутки.</p>
+    </form>`);
+  const f = $('f');
+  f.phone.oninput = () => { let raw = f.phone.value.replace(/\D/g,''); if (raw.length>10 && /[78]/.test(raw[0])) raw = raw.slice(1); else if (raw.length===1 && /[78]/.test(raw) && !f.phone.value.includes('(')) raw = ''; f.phone.value = phoneFmt(raw.slice(0,10)); };
+  setTimeout(() => f.name.focus(), 50);
+  f.onsubmit = e => {
+    e.preventDefault();
+    const name = f.name.value.trim(), phone = phoneDigits(f.phone.value);
+    if (name.length < 2) return $('err').textContent = 'Укажите имя или название группы.';
+    if (phone.length !== 10) return $('err').textContent = 'Введите телефон полностью.';
+    if (state(r,k,h) !== 'free') { closeModal(); render(); return; }
+    mine.push({roomId:r.id, date:k, slot:h, name, phone}); saveMine(); render();
+    openModal(`<div class="done"><div class="ok">✓</div><h2>Вы записаны!</h2><p class="muted">Ждём вас — ${name.replace(/[<>&]/g,'')}</p></div>
+      ${summary(r,k,h)}<button class="btn" data-close>Готово</button>`);
+  };
+}
+
+render();
+</script>
+</body>
+</html>
