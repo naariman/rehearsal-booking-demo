@@ -349,13 +349,41 @@ function pickHour(h){
 }
 
 /* ---------- телефон ---------- */
-const phoneDigits = s => { let d = String(s).replace(/\D/g,''); if (d.length===11 && /[78]/.test(d[0])) d = d.slice(1); return d.slice(0,10); };
-const phoneFmt = d => { let s = '+7 (' + d.slice(0,3); if (d.length>=3) s += ')'; if (d.length>3) s += ' ' + d.slice(3,6); if (d.length>6) s += '-' + d.slice(6,8); if (d.length>8) s += '-' + d.slice(8,10); return d ? s : ''; };
-$('phone').addEventListener('input', () => {
-  const v = $('phone').value; let raw = v.replace(/\D/g,'');
-  if (raw.length>10 && /[78]/.test(raw[0])) raw = raw.slice(1);
-  else if (raw.length===1 && /[78]/.test(raw) && !v.includes('(')) raw = '';
-  $('phone').value = phoneFmt(raw.slice(0,10)); renderSummary();
+// Цифры номера без кода страны: «+7 (999) 111-22-33», «89991112233», «+79991112233» → «9991112233»
+function phoneDigits(s){
+  s = String(s).trim();
+  let d = s.replace(/\D/g,'');
+  if (s.startsWith('+7')) d = d.slice(1);                       // «7» из префикса +7 — не часть номера
+  else if (d.length === 11 && /^[78]/.test(d)) d = d.slice(1);  // вставили 8XXXXXXXXXX или 7XXXXXXXXXX
+  return d.slice(0,10);
+}
+// Скобка и дефисы добавляются только когда за ними есть цифры — иначе Backspace «застревает»
+function phoneFmt(d){
+  if (!d) return '';
+  let s = '+7 (' + d.slice(0,3);
+  if (d.length > 3) s += ') ' + d.slice(3,6);
+  if (d.length > 6) s += '-' + d.slice(6,8);
+  if (d.length > 8) s += '-' + d.slice(8,10);
+  return s;
+}
+$('phone').addEventListener('input', e => {
+  const el = e.target, v = el.value, caret = el.selectionStart ?? v.length, atEnd = caret >= v.length;
+  let d = phoneDigits(v);
+  if (!v.trim().startsWith('+') && /^[78]$/.test(v.replace(/\D/g,''))) d = '';  // первая 8 или 7 — это код страны
+  // сколько цифр номера было до курсора, чтобы курсор не прыгал в конец при правке в середине
+  let before = v.slice(0, caret).replace(/\D/g,'').length;
+  if (v.trim().startsWith('+7')) before = Math.max(0, before - 1);
+  const out = phoneFmt(d);
+  el.value = out;
+  if (document.activeElement === el){
+    let pos = out.length;
+    if (!atEnd){
+      pos = Math.min(4, out.length);
+      for (let i = 4, n = 0; i < out.length && n < before; i++) if (/\d/.test(out[i])){ n++; pos = i + 1; }
+    }
+    el.setSelectionRange(pos, pos);
+  }
+  renderSummary();
 });
 $('name').addEventListener('input', renderSummary);
 
