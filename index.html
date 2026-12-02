@@ -43,20 +43,17 @@ main{padding:28px 0 60px}
 
 /* шаги */
 .step{margin-bottom:30px}
-.step-h{display:flex;align-items:center;gap:12px;margin-bottom:6px}
+.step-h{display:flex;align-items:center;gap:12px;margin-bottom:14px}
 .num{width:30px;height:30px;border-radius:50%;background:var(--ink);color:#fff;display:flex;align-items:center;justify-content:center;font-size:13px;flex:0 0 auto}
 .step.wait .num{background:var(--line);color:var(--muted)}
 .step.wait .step-body{opacity:.45;pointer-events:none}
-.step-hint{margin:0 0 14px 42px;font-size:13.5px;color:var(--muted)}
-@media (max-width:560px){ .step-hint{margin-left:0} }
 
 /* даты */
 .dates{display:flex;gap:8px;overflow-x:auto;padding:2px 2px 8px;margin:0 -2px}
 .date{flex:0 0 auto;width:70px;border:1.5px solid var(--line);background:#fff;border-radius:var(--r);padding:9px 4px;text-align:center}
 .date .wd{font-size:12px;color:var(--muted);font-weight:600;text-transform:uppercase}
 .date .dn{font:700 20px Unbounded,sans-serif;margin:2px 0}
-.date .fr{font-size:11px;color:var(--ok);font-weight:600}
-.date .fr.none{color:var(--muted)}
+.date .fr{font-size:11px;color:var(--muted);font-weight:600}
 .date.we .wd{color:var(--accent)}
 .date.on{border-color:var(--accent);background:var(--accent-soft)}
 .date:disabled{opacity:.5}
@@ -75,16 +72,13 @@ main{padding:28px 0 60px}
 /* часы */
 .hours{display:grid;grid-template-columns:repeat(auto-fill,minmax(92px,1fr));gap:8px}
 .hour{border:1.5px solid var(--accent-line);background:#fff;border-radius:12px;padding:10px 8px;text-align:center;font-weight:700;font-size:15px}
-.hour small{display:block;font-weight:500;font-size:11.5px;color:var(--muted)}
 .hour:hover:not(:disabled){border-color:var(--accent)}
 .hour.sel{background:var(--accent);border-color:var(--accent);color:#fff}
-.hour.sel small{color:#e4e7ff}
 .hour.busy{background:var(--soft);border-color:var(--soft);color:#a8a8b6;text-decoration:line-through}
 .hour.past{background:#fafafc;border-color:#f0f0f4;color:#c3c3cf}
 .hour.mine{background:var(--ok-soft);border-color:var(--ok-soft);color:var(--ok)}
-.legend{display:flex;gap:14px;flex-wrap:wrap;font-size:12.5px;color:var(--muted);margin-top:12px}
-.legend i{display:inline-block;width:12px;height:12px;border-radius:4px;vertical-align:-1px;margin-right:5px}
 .pick-hint{font-weight:600;font-size:13.5px;color:var(--accent);margin:0 0 10px}
+.pick-hint:empty{display:none}
 
 /* контакты */
 .fields{display:grid;grid-template-columns:1fr 1fr;gap:12px}
@@ -131,7 +125,7 @@ footer{border-top:1px solid var(--line);padding:22px 0 30px;font-size:13px;color
 </style>
 </head>
 <body>
-<div class="ribbon"><b>Демо-концепт</b> онлайн-записи без ВК · расписание и цены вымышленные, брони никуда не отправляются</div>
+<div class="ribbon"><b>Демо-версия</b> · данные вымышленные</div>
 <header><div class="wrap"><div class="brand">ДВЕ БОЧКИ</div><a href="tel:+79955902637">+7 (995) 590-26-37</a></div></header>
 
 <main><div class="wrap">
@@ -141,36 +135,26 @@ footer{border-top:1px solid var(--line);padding:22px 0 30px;font-size:13px;color
     <div>
       <section class="step" id="s1">
         <div class="step-h"><div class="num">1</div><h2>Выберите день</h2></div>
-        <p class="step-hint">Запись открыта на 2 недели вперёд</p>
         <div class="step-body"><div class="dates" id="dates"></div></div>
       </section>
 
       <section class="step" id="s2">
         <div class="step-h"><div class="num">2</div><h2>Выберите зал</h2></div>
-        <p class="step-hint" id="roomsHint"></p>
         <div class="step-body"><div class="rooms" id="rooms"></div></div>
       </section>
 
       <section class="step" id="s3">
         <div class="step-h"><div class="num">3</div><h2>Выберите время</h2></div>
-        <p class="step-hint">Каждая кнопка — один час. Можно взять сколько угодно часов подряд.</p>
         <div class="step-body">
           <p class="pick-hint" id="pickHint"></p>
           <div class="hours" id="hours"></div>
-          <div class="legend">
-            <span><i style="border:1.5px solid var(--accent-line)"></i>свободно</span>
-            <span><i style="background:var(--accent)"></i>выбрано</span>
-            <span><i style="background:var(--soft)"></i>занято</span>
-            <span><i style="background:var(--ok-soft)"></i>ваша бронь</span>
-          </div>
         </div>
       </section>
 
       <section class="step" id="s4">
         <div class="step-h"><div class="num">4</div><h2>Ваши контакты</h2></div>
-        <p class="step-hint">Чтобы администратор мог связаться при необходимости</p>
         <div class="step-body"><div class="fields">
-          <label class="field"><span>Имя или название группы</span><input id="name" autocomplete="name" placeholder="Например, «Северный Шум»"></label>
+          <label class="field"><span>Имя или название группы</span><input id="name" autocomplete="name"></label>
           <label class="field"><span>Телефон</span><input id="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="+7 (___) ___-__-__"></label>
         </div></div>
       </section>
@@ -267,11 +251,10 @@ function render(){
     return `<button class="date ${isWeekend(d)?'we':''} ${d===sel.date?'on':''}" data-date="${d}" ${f?'':'disabled'}>
       <div class="wd">${d===today ? 'сегодня' : dt.toLocaleDateString('ru-RU',{weekday:'short'})}</div>
       <div class="dn">${dt.getDate()}</div>
-      <div class="fr ${f?'':'none'}">${f ? 'свободно' : 'нет мест'}</div></button>`;
+      <div class="fr none">${f ? '&nbsp;' : 'нет мест'}</div></button>`;
   }).join('');
 
   // 2. залы
-  $('roomsHint').innerHTML = `<span class="cap" style="display:inline-block">${dayLong(sel.date)}</span> · ${isWeekend(sel.date) ? 'с 11:00 до 23:00' : 'с 17:00 до 23:00'}`;
   $('rooms').innerHTML = ROOMS.map(r => {
     const f = freeHours(r.id, sel.date);
     return `<button class="room ${r.id===sel.roomId?'on':''}" data-room="${r.id}" ${f?'':'disabled'}>
@@ -287,13 +270,11 @@ function render(){
     $('hours').innerHTML = hoursFor(sel.date).map(h => {
       const st = hourState(sel.roomId, sel.date, h);
       const on = sel.start!=null && h>=sel.start && h<sel.end;
-      return `<button class="hour ${on?'sel':st}" data-h="${h}" ${st==='free'?'':'disabled'} aria-pressed="${on}">${pad(h)}:00<small>до ${pad(h+1)}:00</small></button>`;
+      return `<button class="hour ${on?'sel':st}" data-h="${h}" ${st==='free'?'':'disabled'} aria-pressed="${on}">${pad(h)}:00</button>`;
     }).join('');
-    $('pickHint').textContent = sel.start==null ? 'Нажмите на первый час репетиции'
-      : sel.picking ? 'Теперь нажмите на последний час — или оставьте один час'
-      : `Выбрано ${range(sel.start,sel.end)} · ${hours()} ${hoursWord(hours())}. Нажмите на любой час, чтобы выбрать заново`;
+    $('pickHint').textContent = sel.start==null ? 'Нажмите на первый час' : sel.picking ? 'Теперь — на последний час' : '';
   } else {
-    $('hours').innerHTML = ''; $('pickHint').textContent = 'Сначала выберите зал';
+    $('hours').innerHTML = ''; $('pickHint').textContent = '';
   }
 
   // 4. контакты
@@ -318,11 +299,10 @@ function renderSummary(){
     <div class="row"><span>День</span><b class="cap">${dayShort(sel.date)}</b></div>
     <div class="row"><span>Зал</span><b>${r ? r.name : '—'}</b></div>
     <div class="row"><span>Время</span><b>${sel.start!=null ? range(sel.start,sel.end) : '—'}</b></div>
-    <div class="row"><span>Цена за час</span><b>${r ? money(r.price) : '—'}</b></div>
     <div class="total"><span>${hours() ? `${hours()} ${hoursWord(hours())}` : 'Итого'}</span><span class="sum">${money(total())}</span></div>
     <button class="btn" data-book ${need?'disabled':''}>${btn}</button>
     <p class="err" data-err></p>
-    <p class="fine">Оплата на месте наличными или переводом. Бесплатная отмена — не позже чем за сутки.</p>`;
+    <p class="fine">Оплата на месте. Отмена — не позже чем за сутки.</p>`;
   $('bar').innerHTML = `<div class="info"><b>${money(total())}</b><span>${r ? `${r.name}${sel.start!=null ? ' · ' + range(sel.start,sel.end) : ''}` : dayShort(sel.date)}</span></div>
     <button class="btn" data-book ${need?'disabled':''}>${need || 'Забронировать'}</button>`;
   document.querySelectorAll('[data-book]').forEach(b => b.onclick = book);
@@ -401,7 +381,7 @@ function book(){
   $('modal').innerHTML = `<div class="ok">✓</div><h2>Вы записаны!</h2>
     <div class="box"><b>Зал ${r.name}</b><div class="cap">${dayLong(b.date)}</div><div>${range(b.start,b.end)} · ${b.end-b.start} ${hoursWord(b.end-b.start)}</div>
       <div style="margin-top:8px;font-weight:700;color:var(--accent)">${money((b.end-b.start)*r.price)} — оплата на месте</div></div>
-    <p class="muted" style="font-size:13px;margin:0 0 16px">Ждём вас! Если планы изменятся, отменить бронь можно не позже чем за сутки по телефону +7 (995) 590-26-37.</p>
+    <p class="muted" style="font-size:13px;margin:0 0 16px">Отмена — не позже чем за сутки по телефону +7 (995) 590-26-37</p>
     <button class="btn" id="doneBtn">Готово</button>`;
   $('overlay').classList.add('on');
   $('doneBtn').onclick = closeModal;
